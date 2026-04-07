@@ -1,0 +1,1171 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Formato de Entrevista — Tesorera FMDJ</title>
+<!-- Tipografías Oficiales de FMDJ: Neuton (Títulos) y Lato (Cuerpo) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,300;0,400;0,700;0,900;1,400&family=Neuton:wght@300;400;700;800&display=swap" rel="stylesheet">
+
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    /* Colores Corporativos FMDJ */
+    --fmdj-blue: #003151;
+    --fmdj-wine: #8E1537;
+    --fmdj-yellow: #FFBB33;
+    
+    /* Variaciones claras para fondos y estados */
+    --fmdj-blue-light: #e6ebf0;
+    --fmdj-wine-light: #f4e8eb;
+    --fmdj-yellow-light: #fff8e6;
+
+    /* Grises y neutros */
+    --ink-main: #1a1a1a;
+    --ink-muted: #5c6b7a;
+    --surface: #f8f9fa;
+    --card: #ffffff;
+    --border: #d1d9e0;
+    --border-light: #e8ecf1;
+    
+    --r: 6px;
+    --rl: 10px;
+  }
+
+  @media print {
+    body { background: #fff !important; padding: 0 !important; }
+    .print-btn, .ai-btn, .ai-btn-global, .action-buttons { display: none !important; }
+    .page { box-shadow: none !important; border: none !important; padding: 0 !important; max-width: 100% !important; }
+    .notes-area { min-height: 50px !important; }
+    /* Forzar colores de fondo al imprimir */
+    * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+  }
+
+  html { font-size: 15px; }
+
+  body {
+    font-family: 'Lato', sans-serif;
+    font-weight: 400;
+    background: var(--surface);
+    color: var(--ink-main);
+    line-height: 1.6;
+    padding: 2rem 1rem;
+  }
+
+  .page {
+    max-width: 860px;
+    margin: 0 auto;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--rl);
+    padding: 2.5rem 3rem;
+    box-shadow: 0 4px 20px rgba(0, 49, 81, 0.05);
+  }
+
+  /* HEADER ALINEADO A MARCA */
+  .doc-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 2rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 3px solid var(--fmdj-blue);
+    margin-bottom: 2rem;
+  }
+  .org-name {
+    font-family: 'Neuton', serif;
+    font-weight: 800;
+    font-size: 1.15rem;
+    color: var(--fmdj-blue);
+    letter-spacing: 0.02em;
+    line-height: 1.2;
+    text-transform: uppercase;
+    margin-bottom: 0.5rem;
+  }
+  .doc-title {
+    font-family: 'Neuton', serif;
+    font-weight: 700;
+    font-size: 2rem;
+    color: var(--fmdj-wine);
+    line-height: 1.1;
+  }
+  .doc-subtitle {
+    font-family: 'Lato', sans-serif;
+    font-size: 0.85rem;
+    color: var(--ink-muted);
+    margin-top: 6px;
+  }
+  .header-right { 
+    text-align: right; 
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+  }
+  .version-tag {
+    font-size: 10px;
+    color: var(--ink-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    font-weight: 700;
+    background: var(--surface);
+    padding: 4px 8px;
+    border-radius: 4px;
+    border: 1px solid var(--border);
+  }
+
+  /* META FIELDS */
+  .meta-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 12px;
+    margin-bottom: 2.5rem;
+  }
+  .meta-field {
+    background: var(--surface);
+    border: 1px solid var(--border-light);
+    border-radius: var(--r);
+    padding: 10px 14px;
+    border-left: 3px solid var(--fmdj-yellow);
+  }
+  .meta-field label {
+    display: block;
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--fmdj-blue);
+    margin-bottom: 4px;
+  }
+  .meta-field input {
+    width: 100%;
+    border: none;
+    border-bottom: 1px solid var(--border);
+    background: transparent;
+    font-family: 'Lato', sans-serif;
+    font-size: 14px;
+    font-weight: 400;
+    color: var(--ink-main);
+    outline: none;
+    padding-bottom: 3px;
+    transition: border-color 0.2s;
+  }
+  .meta-field input:focus {
+    border-bottom-color: var(--fmdj-blue);
+  }
+  .meta-field input::placeholder { color: #a0abb6; font-style: italic; }
+
+  /* SCALE LEGEND */
+  .scale-box {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 20px;
+    background: var(--fmdj-blue-light);
+    border-radius: var(--r);
+    padding: 14px 18px;
+    margin-bottom: 2rem;
+    align-items: center;
+  }
+  .scale-title {
+    font-family: 'Neuton', serif;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--fmdj-blue);
+    width: 100%;
+    margin-bottom: 4px;
+  }
+  .scale-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--fmdj-blue);
+  }
+  .sdot { width: 12px; height: 12px; border-radius: 50%; flex-shrink: 0; }
+  
+  /* Brand color map for scores */
+  .c-wine { background: var(--fmdj-wine); }
+  .c-orange { background: #d35f3c; } 
+  .c-yellow { background: var(--fmdj-yellow); }
+  .c-blue-light { background: #4a80a3; } 
+  .c-blue { background: var(--fmdj-blue); }
+
+  /* SECTIONS */
+  .section { margin-bottom: 2.5rem; }
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 1.25rem;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--border);
+  }
+  .section-badge {
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    padding: 4px 12px;
+    border-radius: 4px;
+    white-space: nowrap;
+  }
+  .badge-op  { background: var(--fmdj-blue-light); color: var(--fmdj-blue); border: 1px solid #c2d2e1;}
+  .badge-an  { background: var(--fmdj-yellow-light); color: #b37f00; border: 1px solid #ffe8a1;}
+  .badge-ef  { background: var(--fmdj-wine-light); color: var(--fmdj-wine); border: 1px solid #e2c2cb;}
+  .badge-comp{ background: var(--surface); color: var(--ink-main); border: 1px solid var(--border);}
+  .badge-gen { background: #fff; color: var(--ink-muted); border: 1px solid var(--border); }
+
+  .section-title {
+    font-family: 'Neuton', serif;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--fmdj-blue);
+  }
+
+  /* QUESTION CARDS */
+  .q-card {
+    border: 1px solid var(--border-light);
+    border-radius: var(--r);
+    padding: 1.25rem;
+    margin-bottom: 14px;
+    background: var(--card);
+    transition: box-shadow 0.2s;
+  }
+  .q-card:hover {
+    box-shadow: 0 2px 10px rgba(0,0,0,0.03);
+    border-color: var(--border);
+  }
+  .q-meta {
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--fmdj-wine);
+    margin-bottom: 8px;
+  }
+  .q-text {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--ink-main);
+    line-height: 1.5;
+    margin-bottom: 8px;
+  }
+  .q-probe {
+    font-size: 13px;
+    color: var(--ink-muted);
+    font-style: italic;
+    margin-bottom: 12px;
+    padding-left: 12px;
+    border-left: 2px solid var(--fmdj-yellow);
+    line-height: 1.5;
+  }
+  
+  .notes-container {
+    position: relative;
+    margin-bottom: 12px;
+  }
+  
+  .notes-area {
+    width: 100%;
+    min-height: 60px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 10px 12px;
+    font-size: 13px;
+    font-family: 'Lato', sans-serif;
+    color: var(--ink-main);
+    resize: vertical;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  .notes-area:focus { border-color: var(--fmdj-blue); background: var(--card); }
+
+  /* AI Buttons */
+  .ai-btn {
+    position: absolute;
+    bottom: 8px;
+    right: 8px;
+    background: var(--fmdj-yellow-light);
+    border: 1px solid #ffe8a1;
+    color: #b37f00;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-family: 'Lato', sans-serif;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .ai-btn:hover { background: var(--fmdj-yellow); color: var(--ink-main); border-color: var(--fmdj-yellow); }
+  .ai-btn:disabled { opacity: 0.6; cursor: not-allowed; }
+
+  .ai-btn-global {
+    background: var(--fmdj-blue-light);
+    border: 1px solid #c2d2e1;
+    color: var(--fmdj-blue);
+    font-size: 12px;
+    font-weight: 700;
+    padding: 6px 14px;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-family: 'Lato', sans-serif;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 8px;
+  }
+  .ai-btn-global:hover { background: var(--fmdj-blue); color: white; border-color: var(--fmdj-blue); }
+  .ai-btn-global:disabled { opacity: 0.6; cursor: not-allowed; }
+
+  .score-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    background: var(--surface);
+    padding: 8px 12px;
+    border-radius: 4px;
+  }
+  .score-lbl {
+    font-size: 11px;
+    color: var(--ink-muted);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-right: 4px;
+  }
+  .score-btn {
+    width: 32px;
+    height: 32px;
+    border-radius: 4px;
+    border: 1px solid var(--border);
+    background: var(--card);
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    color: var(--ink-muted);
+    font-family: 'Lato', sans-serif;
+    transition: all 0.15s ease-in-out;
+  }
+  .score-btn:hover { background: var(--border-light); color: var(--fmdj-blue); }
+  
+  /* Uso de !important para asegurar que Apps Script no bloquee los colores */
+  .score-btn.s1 { background: var(--fmdj-wine) !important; color: white !important; border-color: var(--fmdj-wine) !important; }
+  .score-btn.s2 { background: #d35f3c !important; color: white !important; border-color: #d35f3c !important; }
+  .score-btn.s3 { background: var(--fmdj-yellow) !important; color: var(--ink-main) !important; border-color: var(--fmdj-yellow) !important; }
+  .score-btn.s4 { background: #4a80a3 !important; color: white !important; border-color: #4a80a3 !important; }
+  .score-btn.s5 { background: var(--fmdj-blue) !important; color: white !important; border-color: var(--fmdj-blue) !important; }
+
+  /* DIVIDER */
+  .divider { height: 2px; background: var(--fmdj-blue-light); margin: 2.5rem 0; }
+
+  /* SUMMARY */
+  .summary-card {
+    background: var(--fmdj-blue-light);
+    border: 1px solid #c2d2e1;
+    border-radius: var(--rl);
+    padding: 1.75rem;
+    margin-bottom: 1.5rem;
+  }
+  .summary-card-title {
+    font-family: 'Neuton', serif;
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--fmdj-blue);
+    margin-bottom: 1.25rem;
+  }
+  .summary-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    gap: 12px;
+    margin-bottom: 1.5rem;
+  }
+  .summary-item {
+    background: var(--card);
+    border: 1px solid #c2d2e1;
+    border-radius: var(--r);
+    padding: 14px 10px;
+    text-align: center;
+    border-bottom: 3px solid var(--fmdj-blue);
+  }
+  .summary-num {
+    font-family: 'Neuton', serif;
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--fmdj-blue);
+    line-height: 1;
+  }
+  .summary-lbl {
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--ink-muted);
+    margin-top: 6px;
+  }
+
+  .obs-final {
+    width: 100%;
+    min-height: 120px;
+    background: var(--card);
+    border: 1px solid #c2d2e1;
+    border-radius: var(--r);
+    padding: 12px 14px;
+    font-size: 14px;
+    font-family: 'Lato', sans-serif;
+    color: var(--ink-main);
+    resize: vertical;
+    outline: none;
+    line-height: 1.5;
+    margin-bottom: 1.5rem;
+  }
+  .obs-final:focus { border-color: var(--fmdj-blue); }
+
+  .rec-section-title {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--fmdj-blue);
+    margin-bottom: 10px;
+  }
+  .rec-row { display: flex; gap: 10px; flex-wrap: wrap; }
+  .rec-btn {
+    padding: 9px 20px;
+    border-radius: 4px;
+    border: 1px solid var(--border);
+    background: var(--card);
+    font-size: 13px;
+    font-weight: 700;
+    font-family: 'Lato', sans-serif;
+    color: var(--ink-muted);
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .rec-btn:hover { background: var(--border-light); color: var(--fmdj-blue); }
+  
+  .rec-btn.rec-si   { background: var(--fmdj-blue) !important; color: white !important; border-color: var(--fmdj-blue) !important; }
+  .rec-btn.rec-con  { background: var(--fmdj-yellow) !important; color: var(--ink-main) !important; border-color: var(--fmdj-yellow) !important; }
+  .rec-btn.rec-no   { background: var(--fmdj-wine) !important; color: white !important; border-color: var(--fmdj-wine) !important; }
+
+  /* Action Buttons Box */
+  .action-buttons {
+    display: flex;
+    gap: 12px;
+    margin-top: 1rem;
+    flex-wrap: wrap;
+  }
+  .print-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 24px;
+    border: none;
+    border-radius: 4px;
+    background: var(--fmdj-wine);
+    font-size: 14px;
+    font-weight: 700;
+    font-family: 'Lato', sans-serif;
+    color: white;
+    cursor: pointer;
+    transition: opacity 0.2s;
+  }
+  .print-btn:hover { opacity: 0.9; }
+  .btn-blue { background: var(--fmdj-blue); }
+
+  /* FOOTER */
+  .doc-footer {
+    margin-top: 2.5rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--border);
+    font-size: 11px;
+    color: var(--ink-muted);
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- HEADER -->
+  <div class="doc-header">
+    <div>
+      <div class="org-name">Fundación<br>Mariana<br>de Jesús</div>
+      <div style="margin-top: 15px;">
+        <div class="doc-title">Formato de entrevista: Tesorera</div>
+        <div class="doc-subtitle">Evaluación de carga operativa, analítica, eficiencia y competencias</div>
+      </div>
+    </div>
+    <div class="header-right">
+      <div class="version-tag">Apps Script Conectado ☁️</div>
+    </div>
+  </div>
+
+  <!-- META FIELDS -->
+  <div class="meta-grid">
+    <div class="meta-field">
+      <label>Nombre del candidato/a</label>
+      <input type="text" id="candidateName" placeholder="Nombre completo" />
+    </div>
+    <div class="meta-field">
+      <label>Fecha de entrevista</label>
+      <input type="text" id="interviewDate" placeholder="dd/mm/aaaa" />
+    </div>
+    <div class="meta-field">
+      <label>Entrevistador/a</label>
+      <input type="text" id="interviewerName" placeholder="Nombre" />
+    </div>
+    <div class="meta-field">
+      <label>Modalidad</label>
+      <input type="text" id="interviewMode" placeholder="Presencial / Virtual" />
+    </div>
+  </div>
+
+  <!-- SCALE LEGEND -->
+  <div class="scale-box">
+    <div class="scale-title">Escala de calificación corporativa</div>
+    <div class="scale-item"><div class="sdot c-wine"></div>1 — No satisfactorio</div>
+    <div class="scale-item"><div class="sdot c-orange"></div>2 — Por desarrollar</div>
+    <div class="scale-item"><div class="sdot c-yellow"></div>3 — Competente</div>
+    <div class="scale-item"><div class="sdot c-blue-light"></div>4 — Destacado</div>
+    <div class="scale-item"><div class="sdot c-blue"></div>5 — Sobresaliente</div>
+  </div>
+
+  <!-- ==============================
+       SECCIÓN 1: CARGA OPERATIVA
+  ================================= -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-badge badge-op">Carga operativa</span>
+      <span class="section-title">Procesamiento de pagos y movimientos bancarios</span>
+    </div>
+
+    <div class="q-card" id="card-p5a">
+      <div class="q-meta">Proceso 5 · Procesamiento de pagos a proveedores</div>
+      <div class="q-text">Describa paso a paso cómo procesa un pago a proveedor, desde que recibe la orden hasta que notifica la transacción.</div>
+      <div class="q-probe">¿Qué sistemas bancarios utiliza? ¿Cómo gestiona errores o rechazos? ¿Qué hace cuando hay urgencia fuera del horario?</div>
+      <div class="notes-container">
+        <textarea class="notes-area" id="note-p5a" placeholder="Notas rápidas del entrevistador..."></textarea>
+        <button type="button" class="ai-btn" onclick="improveNote('note-p5a', this)">✨ Mejorar</button>
+      </div>
+      <div class="score-row">
+        <span class="score-lbl">Calificación:</span>
+        <button type="button" class="score-btn" onclick="score(this,1,'p5a')">1</button>
+        <button type="button" class="score-btn" onclick="score(this,2,'p5a')">2</button>
+        <button type="button" class="score-btn" onclick="score(this,3,'p5a')">3</button>
+        <button type="button" class="score-btn" onclick="score(this,4,'p5a')">4</button>
+        <button type="button" class="score-btn" onclick="score(this,5,'p5a')">5</button>
+      </div>
+    </div>
+
+    <div class="q-card" id="card-p6">
+      <div class="q-meta">Proceso 6 · Registro de movimientos bancarios</div>
+      <div class="q-text">¿Cómo asegura que todos los ingresos y egresos bancarios queden correctamente registrados en el sistema contable al cierre del día?</div>
+      <div class="q-probe">¿Con qué frecuencia cuadra cuentas? ¿Cómo detecta y resuelve diferencias? ¿Qué controles de conciliación aplica?</div>
+      <div class="notes-container">
+        <textarea class="notes-area" id="note-p6" placeholder="Notas rápidas del entrevistador..."></textarea>
+        <button type="button" class="ai-btn" onclick="improveNote('note-p6', this)">✨ Mejorar</button>
+      </div>
+      <div class="score-row">
+        <span class="score-lbl">Calificación:</span>
+        <button type="button" class="score-btn" onclick="score(this,1,'p6')">1</button>
+        <button type="button" class="score-btn" onclick="score(this,2,'p6')">2</button>
+        <button type="button" class="score-btn" onclick="score(this,3,'p6')">3</button>
+        <button type="button" class="score-btn" onclick="score(this,4,'p6')">4</button>
+        <button type="button" class="score-btn" onclick="score(this,5,'p6')">5</button>
+      </div>
+    </div>
+
+    <div class="q-card" id="card-p7">
+      <div class="q-meta">Proceso 7 · Elaboración de facturas de venta</div>
+      <div class="q-text">¿Cómo gestiona la emisión de facturas por arriendos y otros servicios? ¿Qué información necesita y cómo coordina con otras áreas para tenerla a tiempo?</div>
+      <div class="q-probe">¿Qué hace si hay discrepancias en los montos acordados? ¿Con qué anticipación emite las facturas?</div>
+      <div class="notes-container">
+        <textarea class="notes-area" id="note-p7" placeholder="Notas rápidas del entrevistador..."></textarea>
+        <button type="button" class="ai-btn" onclick="improveNote('note-p7', this)">✨ Mejorar</button>
+      </div>
+      <div class="score-row">
+        <span class="score-lbl">Calificación:</span>
+        <button type="button" class="score-btn" onclick="score(this,1,'p7')">1</button>
+        <button type="button" class="score-btn" onclick="score(this,2,'p7')">2</button>
+        <button type="button" class="score-btn" onclick="score(this,3,'p7')">3</button>
+        <button type="button" class="score-btn" onclick="score(this,4,'p7')">4</button>
+        <button type="button" class="score-btn" onclick="score(this,5,'p7')">5</button>
+      </div>
+    </div>
+
+    <div class="q-card" id="card-p8">
+      <div class="q-meta">Proceso 8 · Área de cartera — cuadre de caja</div>
+      <div class="q-text">Cuéntenos cómo realiza el registro de pagos de clientes y el cuadre de caja. ¿Qué reporte entrega al Contador General y en qué formato?</div>
+      <div class="q-probe">¿Qué tan frecuente es el cuadre? ¿Qué pasa si el cuadre no cierra? ¿Qué herramientas usa?</div>
+      <div class="notes-container">
+        <textarea class="notes-area" id="note-p8" placeholder="Notas rápidas del entrevistador..."></textarea>
+        <button type="button" class="ai-btn" onclick="improveNote('note-p8', this)">✨ Mejorar</button>
+      </div>
+      <div class="score-row">
+        <span class="score-lbl">Calificación:</span>
+        <button type="button" class="score-btn" onclick="score(this,1,'p8')">1</button>
+        <button type="button" class="score-btn" onclick="score(this,2,'p8')">2</button>
+        <button type="button" class="score-btn" onclick="score(this,3,'p8')">3</button>
+        <button type="button" class="score-btn" onclick="score(this,4,'p8')">4</button>
+        <button type="button" class="score-btn" onclick="score(this,5,'p8')">5</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==============================
+       SECCIÓN 2: CARGA ANALÍTICA
+  ================================= -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-badge badge-an">Carga analítica</span>
+      <span class="section-title">Inversiones, presupuesto y flujo de fondos</span>
+    </div>
+
+    <div class="q-card" id="card-p1">
+      <div class="q-meta">Proceso 1 · Gestión del portafolio de inversiones</div>
+      <div class="q-text">¿Cómo monitorea y analiza el rendimiento de inversiones locales e internacionales? ¿Qué indicadores usa para recomendar ajustes a la política de inversión?</div>
+      <div class="q-probe">¿Ha trabajado con comités de inversión? ¿Qué información incluye en un informe semestral de acciones? Describa un caso real en que recomendó un cambio.</div>
+      <div class="notes-container">
+        <textarea class="notes-area" id="note-p1" placeholder="Notas rápidas del entrevistador..."></textarea>
+        <button type="button" class="ai-btn" onclick="improveNote('note-p1', this)">✨ Mejorar</button>
+      </div>
+      <div class="score-row">
+        <span class="score-lbl">Calificación:</span>
+        <button type="button" class="score-btn" onclick="score(this,1,'p1')">1</button>
+        <button type="button" class="score-btn" onclick="score(this,2,'p1')">2</button>
+        <button type="button" class="score-btn" onclick="score(this,3,'p1')">3</button>
+        <button type="button" class="score-btn" onclick="score(this,4,'p1')">4</button>
+        <button type="button" class="score-btn" onclick="score(this,5,'p1')">5</button>
+      </div>
+    </div>
+
+    <div class="q-card" id="card-p2">
+      <div class="q-meta">Proceso 2 · Coordinación de presupuestos institucionales</div>
+      <div class="q-text">Explique cómo consolida y analiza la ejecución presupuestaria mensual. ¿Cómo detecta desviaciones significativas y qué acción toma?</div>
+      <div class="q-probe">¿Qué metodología usa para alertar desviaciones? ¿Cómo ha capacitado a otras áreas en elaboración presupuestaria? Dé un ejemplo concreto.</div>
+      <div class="notes-container">
+        <textarea class="notes-area" id="note-p2" placeholder="Notas rápidas del entrevistador..."></textarea>
+        <button type="button" class="ai-btn" onclick="improveNote('note-p2', this)">✨ Mejorar</button>
+      </div>
+      <div class="score-row">
+        <span class="score-lbl">Calificación:</span>
+        <button type="button" class="score-btn" onclick="score(this,1,'p2')">1</button>
+        <button type="button" class="score-btn" onclick="score(this,2,'p2')">2</button>
+        <button type="button" class="score-btn" onclick="score(this,3,'p2')">3</button>
+        <button type="button" class="score-btn" onclick="score(this,4,'p2')">4</button>
+        <button type="button" class="score-btn" onclick="score(this,5,'p2')">5</button>
+      </div>
+    </div>
+
+    <div class="q-card" id="card-p3">
+      <div class="q-meta">Proceso 3 · Administración del flujo de fondos</div>
+      <div class="q-text">¿Cómo elabora un reporte de flujo de fondos trimestral para la toma de decisiones? ¿Qué supuestos usa para proyectar disponibilidad de recursos?</div>
+      <div class="q-probe">¿Qué pasa si proyecta un déficit de caja en los próximos 30 días? ¿Qué variables monitorea con mayor frecuencia? ¿Ha enfrentado una crisis de liquidez?</div>
+      <div class="notes-container">
+        <textarea class="notes-area" id="note-p3" placeholder="Notas rápidas del entrevistador..."></textarea>
+        <button type="button" class="ai-btn" onclick="improveNote('note-p3', this)">✨ Mejorar</button>
+      </div>
+      <div class="score-row">
+        <span class="score-lbl">Calificación:</span>
+        <button type="button" class="score-btn" onclick="score(this,1,'p3')">1</button>
+        <button type="button" class="score-btn" onclick="score(this,2,'p3')">2</button>
+        <button type="button" class="score-btn" onclick="score(this,3,'p3')">3</button>
+        <button type="button" class="score-btn" onclick="score(this,4,'p3')">4</button>
+        <button type="button" class="score-btn" onclick="score(this,5,'p3')">5</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==============================
+       SECCIÓN 3: EFICIENCIA
+  ================================= -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-badge badge-ef">Eficiencia</span>
+      <span class="section-title">Gestión de cartera, herramientas y organización del trabajo</span>
+    </div>
+
+    <div class="q-card" id="card-p4">
+      <div class="q-meta">Proceso 4 · Gestión de cartera y cobranzas</div>
+      <div class="q-text">¿Cómo organiza el seguimiento de cuentas por cobrar? ¿Qué mecanismo usa para asegurar la cobranza oportuna antes del vencimiento?</div>
+      <div class="q-probe">¿Usa algún sistema de alertas o tablero de cartera vencida? ¿Cómo coordina con el área comercial o de servicios? ¿Cuál es su tasa de cobro habitual?</div>
+      <div class="notes-container">
+        <textarea class="notes-area" id="note-p4" placeholder="Notas rápidas del entrevistador..."></textarea>
+        <button type="button" class="ai-btn" onclick="improveNote('note-p4', this)">✨ Mejorar</button>
+      </div>
+      <div class="score-row">
+        <span class="score-lbl">Calificación:</span>
+        <button type="button" class="score-btn" onclick="score(this,1,'p4')">1</button>
+        <button type="button" class="score-btn" onclick="score(this,2,'p4')">2</button>
+        <button type="button" class="score-btn" onclick="score(this,3,'p4')">3</button>
+        <button type="button" class="score-btn" onclick="score(this,4,'p4')">4</button>
+        <button type="button" class="score-btn" onclick="score(this,5,'p4')">5</button>
+      </div>
+    </div>
+
+    <div class="q-card" id="card-ef1">
+      <div class="q-meta">Eficiencia · Herramientas y dominio tecnológico</div>
+      <div class="q-text">¿Qué sistemas ERP o contables ha usado? ¿Cómo usa Excel / hojas de cálculo avanzadas para automatizar tareas repetitivas de tesorería?</div>
+      <div class="q-probe">¿Ha usado Power BI, Looker Studio u otras herramientas de BI? Muestre o describa un dashboard que haya construido. ¿Ha automatizado algún proceso propenso a error?</div>
+      <div class="notes-container">
+        <textarea class="notes-area" id="note-ef1" placeholder="Notas rápidas del entrevistador..."></textarea>
+        <button type="button" class="ai-btn" onclick="improveNote('note-ef1', this)">✨ Mejorar</button>
+      </div>
+      <div class="score-row">
+        <span class="score-lbl">Calificación:</span>
+        <button type="button" class="score-btn" onclick="score(this,1,'ef1')">1</button>
+        <button type="button" class="score-btn" onclick="score(this,2,'ef1')">2</button>
+        <button type="button" class="score-btn" onclick="score(this,3,'ef1')">3</button>
+        <button type="button" class="score-btn" onclick="score(this,4,'ef1')">4</button>
+        <button type="button" class="score-btn" onclick="score(this,5,'ef1')">5</button>
+      </div>
+    </div>
+
+    <div class="q-card" id="card-ef2">
+      <div class="q-meta">Eficiencia · Organización bajo múltiples prioridades</div>
+      <div class="q-text">Este cargo cubre inversiones, presupuesto, flujo de caja, cartera y pagos de forma simultánea. ¿Cómo prioriza cuando varios procesos exigen atención al mismo tiempo?</div>
+      <div class="q-probe">¿Qué herramienta o método usa para planificar su semana? Describa una semana de cierre de mes: ¿cómo la organiza? ¿Qué delega o coordina?</div>
+      <div class="notes-container">
+        <textarea class="notes-area" id="note-ef2" placeholder="Notas rápidas del entrevistador..."></textarea>
+        <button type="button" class="ai-btn" onclick="improveNote('note-ef2', this)">✨ Mejorar</button>
+      </div>
+      <div class="score-row">
+        <span class="score-lbl">Calificación:</span>
+        <button type="button" class="score-btn" onclick="score(this,1,'ef2')">1</button>
+        <button type="button" class="score-btn" onclick="score(this,2,'ef2')">2</button>
+        <button type="button" class="score-btn" onclick="score(this,3,'ef2')">3</button>
+        <button type="button" class="score-btn" onclick="score(this,4,'ef2')">4</button>
+        <button type="button" class="score-btn" onclick="score(this,5,'ef2')">5</button>
+      </div>
+    </div>
+
+    <div class="q-card" id="card-ef3">
+      <div class="q-meta">Eficiencia · Mejora de procesos</div>
+      <div class="q-text">Cuéntenos de algún proceso en tesorería que identificó como ineficiente y que usted mejoró. ¿Qué hizo, cómo lo midió y qué resultado obtuvo?</div>
+      <div class="q-probe">¿Cómo presentó la mejora a su jefatura? ¿Involucró a otras áreas? ¿Hubo resistencia?</div>
+      <div class="notes-container">
+        <textarea class="notes-area" id="note-ef3" placeholder="Notas rápidas del entrevistador..."></textarea>
+        <button type="button" class="ai-btn" onclick="improveNote('note-ef3', this)">✨ Mejorar</button>
+      </div>
+      <div class="score-row">
+        <span class="score-lbl">Calificación:</span>
+        <button type="button" class="score-btn" onclick="score(this,1,'ef3')">1</button>
+        <button type="button" class="score-btn" onclick="score(this,2,'ef3')">2</button>
+        <button type="button" class="score-btn" onclick="score(this,3,'ef3')">3</button>
+        <button type="button" class="score-btn" onclick="score(this,4,'ef3')">4</button>
+        <button type="button" class="score-btn" onclick="score(this,5,'ef3')">5</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==============================
+       SECCIÓN 4: COMPETENCIAS
+  ================================= -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-badge badge-comp">Competencias</span>
+      <span class="section-title">Integridad, comunicación y gestión de crisis</span>
+    </div>
+
+    <div class="q-card" id="card-c1">
+      <div class="q-meta">Integridad y coherencia</div>
+      <div class="q-text">¿Ha enfrentado alguna situación en la que detectó una irregularidad financiera o una presión para proceder de forma que le generara dudas éticas? ¿Qué hizo?</div>
+      <div class="q-probe">¿Cómo comunicó la situación? ¿Qué consecuencias tuvo? ¿Qué aprendió?</div>
+      <div class="notes-container">
+        <textarea class="notes-area" id="note-c1" placeholder="Notas rápidas del entrevistador..."></textarea>
+        <button type="button" class="ai-btn" onclick="improveNote('note-c1', this)">✨ Mejorar</button>
+      </div>
+      <div class="score-row">
+        <span class="score-lbl">Calificación:</span>
+        <button type="button" class="score-btn" onclick="score(this,1,'c1')">1</button>
+        <button type="button" class="score-btn" onclick="score(this,2,'c1')">2</button>
+        <button type="button" class="score-btn" onclick="score(this,3,'c1')">3</button>
+        <button type="button" class="score-btn" onclick="score(this,4,'c1')">4</button>
+        <button type="button" class="score-btn" onclick="score(this,5,'c1')">5</button>
+      </div>
+    </div>
+
+    <div class="q-card" id="card-c2">
+      <div class="q-meta">Manejo de crisis · Credibilidad técnica</div>
+      <div class="q-text">Describa una situación de alta presión financiera que haya gestionado: ¿cómo tomó decisiones rápidas con información incompleta y cómo comunicó a su jefatura?</div>
+      <div class="q-probe">¿Qué impacto tuvo? ¿Qué haría diferente? ¿Cómo mantuvo la calma de su equipo o de las partes involucradas?</div>
+      <div class="notes-container">
+        <textarea class="notes-area" id="note-c2" placeholder="Notas rápidas del entrevistador..."></textarea>
+        <button type="button" class="ai-btn" onclick="improveNote('note-c2', this)">✨ Mejorar</button>
+      </div>
+      <div class="score-row">
+        <span class="score-lbl">Calificación:</span>
+        <button type="button" class="score-btn" onclick="score(this,1,'c2')">1</button>
+        <button type="button" class="score-btn" onclick="score(this,2,'c2')">2</button>
+        <button type="button" class="score-btn" onclick="score(this,3,'c2')">3</button>
+        <button type="button" class="score-btn" onclick="score(this,4,'c2')">4</button>
+        <button type="button" class="score-btn" onclick="score(this,5,'c2')">5</button>
+      </div>
+    </div>
+
+    <div class="q-card" id="card-c3">
+      <div class="q-meta">Comunicación con jefatura y partes interesadas</div>
+      <div class="q-text">¿Cómo estructura un informe escrito para la DAF cuando debe reportar una desviación negativa en el presupuesto o en el flujo de fondos?</div>
+      <div class="q-probe">¿Qué nivel de detalle incluye? ¿Anticipa preguntas? ¿Cómo ajusta el mensaje según el interlocutor (DAF vs. comité de inversión)?</div>
+      <div class="notes-container">
+        <textarea class="notes-area" id="note-c3" placeholder="Notas rápidas del entrevistador..."></textarea>
+        <button type="button" class="ai-btn" onclick="improveNote('note-c3', this)">✨ Mejorar</button>
+      </div>
+      <div class="score-row">
+        <span class="score-lbl">Calificación:</span>
+        <button type="button" class="score-btn" onclick="score(this,1,'c3')">1</button>
+        <button type="button" class="score-btn" onclick="score(this,2,'c3')">2</button>
+        <button type="button" class="score-btn" onclick="score(this,3,'c3')">3</button>
+        <button type="button" class="score-btn" onclick="score(this,4,'c3')">4</button>
+        <button type="button" class="score-btn" onclick="score(this,5,'c3')">5</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==============================
+       SECCIÓN 5: CIERRE
+  ================================= -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-badge badge-gen">Cierre</span>
+      <span class="section-title">Preguntas de cierre y alineación institucional</span>
+    </div>
+
+    <div class="q-card" id="card-g1">
+      <div class="q-meta">Proceso 9 · Adaptabilidad y tareas adicionales</div>
+      <div class="q-text">¿Cómo responde cuando su jefatura le asigna tareas fuera de su descripción habitual y que requieren entrega urgente?</div>
+      <div class="q-probe">Dé un ejemplo real. ¿Cómo reorganizó sus prioridades? ¿Qué comunicó a las partes afectadas?</div>
+      <div class="notes-container">
+        <textarea class="notes-area" id="note-g1" placeholder="Notas rápidas del entrevistador..."></textarea>
+        <button type="button" class="ai-btn" onclick="improveNote('note-g1', this)">✨ Mejorar</button>
+      </div>
+      <div class="score-row">
+        <span class="score-lbl">Calificación:</span>
+        <button type="button" class="score-btn" onclick="score(this,1,'g1')">1</button>
+        <button type="button" class="score-btn" onclick="score(this,2,'g1')">2</button>
+        <button type="button" class="score-btn" onclick="score(this,3,'g1')">3</button>
+        <button type="button" class="score-btn" onclick="score(this,4,'g1')">4</button>
+        <button type="button" class="score-btn" onclick="score(this,5,'g1')">5</button>
+      </div>
+    </div>
+
+    <div class="q-card" id="card-g2">
+      <div class="q-meta">Motivación y alineación institucional</div>
+      <div class="q-text">¿Qué le atrae del cargo de Tesorera en una fundación con misión social como la FMDJ? ¿Cómo conecta su trabajo financiero con el impacto en personas vulnerables?</div>
+      <div class="notes-container">
+        <textarea class="notes-area" id="note-g2" placeholder="Notas rápidas del entrevistador..."></textarea>
+        <button type="button" class="ai-btn" onclick="improveNote('note-g2', this)">✨ Mejorar</button>
+      </div>
+      <div class="score-row">
+        <span class="score-lbl">Calificación:</span>
+        <button type="button" class="score-btn" onclick="score(this,1,'g2')">1</button>
+        <button type="button" class="score-btn" onclick="score(this,2,'g2')">2</button>
+        <button type="button" class="score-btn" onclick="score(this,3,'g2')">3</button>
+        <button type="button" class="score-btn" onclick="score(this,4,'g2')">4</button>
+        <button type="button" class="score-btn" onclick="score(this,5,'g2')">5</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- SUMMARY -->
+  <div class="summary-card">
+    <div class="summary-card-title">Resumen de evaluación</div>
+    <div class="summary-grid">
+      <div class="summary-item">
+        <div class="summary-num" id="scoreOp">—</div>
+        <div class="summary-lbl">Carga operativa</div>
+      </div>
+      <div class="summary-item">
+        <div class="summary-num" id="scoreAn">—</div>
+        <div class="summary-lbl">Carga analítica</div>
+      </div>
+      <div class="summary-item">
+        <div class="summary-num" id="scoreEf">—</div>
+        <div class="summary-lbl">Eficiencia</div>
+      </div>
+      <div class="summary-item">
+        <div class="summary-num" id="scoreComp">—</div>
+        <div class="summary-lbl">Competencias</div>
+      </div>
+      <div class="summary-item">
+        <div class="summary-num" id="scoreTotal">—</div>
+        <div class="summary-lbl">Promedio general</div>
+      </div>
+    </div>
+
+    <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;color:var(--fmdj-blue);margin-bottom:6px;display:flex;justify-content:space-between;align-items:flex-end;">
+      <span>Observaciones finales</span>
+      <button type="button" class="ai-btn-global" onclick="generateFinalSummary(this)">✨ Generar Síntesis Evaluativa</button>
+    </div>
+    
+    <textarea id="obs-final-text" class="obs-final" placeholder="Fortalezas identificadas, brechas, aspectos a profundizar en segunda entrevista..."></textarea>
+
+    <div class="rec-section-title">Recomendación de Contratación</div>
+    <div class="rec-row">
+      <button type="button" class="rec-btn" onclick="recBtn(this,'si')">Continuar al proceso</button>
+      <button type="button" class="rec-btn" onclick="recBtn(this,'con')">Continuar con reservas</button>
+      <button type="button" class="rec-btn" onclick="recBtn(this,'no')">No continuar</button>
+    </div>
+  </div>
+
+  <div class="action-buttons">
+    <button type="button" class="print-btn btn-blue" onclick="saveToAppScript(this)">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path><polyline points="17 21 17 13 7 13 7 21"></polyline><polyline points="7 3 7 8 15 8"></polyline></svg>
+      Guardar en Base de Datos (Sheet)
+    </button>
+    <button type="button" class="print-btn" onclick="window.print()">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+      Guardar Evaluación (PDF)
+    </button>
+  </div>
+
+  <div class="doc-footer">
+    <span>Fundación Mariana de Jesús · Dirección de DO y TH</span>
+    <span>Prohibida la reproducción sin aprobación de la Dirección Ejecutiva</span>
+  </div>
+</div>
+
+<script>
+// --- LOGIC FOR SCORING & RECOMMENDATION ---
+const scores = {};
+const groups = {
+  scoreOp:   ['p5a','p6','p7','p8'],
+  scoreAn:   ['p1','p2','p3'],
+  scoreEf:   ['p4','ef1','ef2','ef3'],
+  scoreComp: ['c1','c2','c3','g1','g2']
+};
+
+let currentRecommendation = "No definida";
+
+function score(btn, val, qid) {
+  scores[qid] = val;
+  const row = btn.parentElement;
+  
+  // Limpiamos todos los botones de esta fila
+  row.querySelectorAll('.score-btn').forEach((b) => {
+    b.className = 'score-btn'; // reset
+  });
+  
+  // Le asignamos el color DIRECTAMENTE al botón que se presionó
+  btn.classList.add('s' + val);
+  
+  updateSummary();
+}
+
+function avg(keys) {
+  const vals = keys.filter(k => scores[k]).map(k => scores[k]);
+  if (!vals.length) return null;
+  return (vals.reduce((a, b) => a + b, 0) / vals.length).toFixed(1);
+}
+
+function updateSummary() {
+  const avgs = {};
+  Object.entries(groups).forEach(([id, keys]) => {
+    const a = avg(keys);
+    document.getElementById(id).textContent = a !== null ? a : '—';
+    avgs[id] = a ? parseFloat(a) : null;
+  });
+  const all = Object.values(avgs).filter(v => v !== null);
+  document.getElementById('scoreTotal').textContent = all.length
+    ? (all.reduce((a, b) => a + b, 0) / all.length).toFixed(1)
+    : '—';
+}
+
+function recBtn(btn, type) {
+  document.querySelectorAll('.rec-btn').forEach(b => { b.className = 'rec-btn'; });
+  btn.classList.add('rec-' + type);
+  
+  // Guardamos la decisión para mandarla a la base de datos
+  const recMap = {
+    'si': 'Continuar al proceso',
+    'con': 'Continuar con reservas',
+    'no': 'No continuar'
+  };
+  currentRecommendation = recMap[type];
+}
+
+// --- CONFIGURACIÓN DE APIS (LLENAR ESTOS DATOS) ---
+const groqApiKey = "TU_API_KEY_DE_GROQ"; // Ej: gsk_12345...
+const appsScriptUrl = "TU_URL_DE_APPS_SCRIPT"; // Ej: https://script.google.com/macros/s/.../exec
+
+// --- GROQ API INTEGRATION ---
+async function callGroqAPI(promptText) {
+  const url = "https://api.groq.com/openai/v1/chat/completions";
+  const payload = {
+    model: "llama3-8b-8192", // Puedes usar "mixtral-8x7b-32768" si prefieres
+    messages: [
+      {
+        role: "system",
+        content: "Eres un asistente experto de Recursos Humanos para la Fundación Mariana de Jesús. Tus respuestas deben ser profesionales, concisas, bien redactadas, y siempre en idioma español."
+      },
+      {
+        role: "user",
+        content: promptText
+      }
+    ],
+    temperature: 0.7
+  };
+
+  let retries = 3;
+  let delay = 1000;
+  
+  while (retries > 0) {
+    try {
+      const response = await fetch(url, {
+        method: "POST",
+        headers: { 
+          "Content-Type": "application/json",
+          "Authorization": `Bearer ${groqApiKey}`
+        },
+        body: JSON.stringify(payload)
+      });
+      
+      if (!response.ok) throw new Error("Error en la API de Groq");
+      
+      const result = await response.json();
+      return result.choices[0].message.content || "";
+    } catch (error) {
+      retries--;
+      if (retries === 0) return "Error de conexión con el asistente AI. Por favor intente más tarde.";
+      await new Promise(resolve => setTimeout(resolve, delay));
+      delay *= 2;
+    }
+  }
+}
+
+// Feature 1: Improve Individual Notes
+async function improveNote(textareaId, buttonElement) {
+  const textarea = document.getElementById(textareaId);
+  const originalText = textarea.value.trim();
+  
+  if (!originalText) {
+    alert("Por favor, escriba primero algunas notas antes de mejorarlas.");
+    return;
+  }
+
+  const originalBtnText = buttonElement.innerHTML;
+  buttonElement.innerHTML = "⏳ Mejorando...";
+  buttonElement.disabled = true;
+
+  const prompt = `Corrige la ortografía y mejora la redacción del siguiente apunte tomado rápidamente durante una entrevista de trabajo para el cargo de Tesorera. Haz que suene profesional, coherente y estructurado, manteniendo la idea original. No agregues información inventada. \n\nApunte original: "${originalText}"`;
+
+  const improvedText = await callGroqAPI(prompt);
+  
+  if (improvedText && !improvedText.startsWith("Error")) {
+    textarea.value = improvedText.trim();
+  }
+
+  buttonElement.innerHTML = originalBtnText;
+  buttonElement.disabled = false;
+}
+
+// Feature 2: Generate Final Synthesis based on all inputs
+async function generateFinalSummary(buttonElement) {
+  const candidateName = document.getElementById('candidateName').value || "Candidato/a";
+  let interviewData = `Candidato: ${candidateName}\n\n`;
+  
+  const questions = document.querySelectorAll('.q-card');
+  questions.forEach(q => {
+    const title = q.querySelector('.q-meta').innerText;
+    const noteAreaId = q.querySelector('.notes-area').id;
+    const qid = noteAreaId.replace('note-', '');
+    const note = document.getElementById(noteAreaId).value.trim();
+    const sc = scores[qid] || "No evaluado";
+    
+    if (note || sc !== "No evaluado") {
+      interviewData += `Sección: ${title}\nCalificación (1-5): ${sc}\nNotas: ${note || "Sin notas"}\n\n`;
+    }
+  });
+
+  if (interviewData === `Candidato: ${candidateName}\n\n`) {
+      alert("No hay suficientes datos. Por favor, califique o agregue notas en la entrevista primero.");
+      return;
+  }
+
+  const avgTotal = document.getElementById('scoreTotal').innerText;
+  interviewData += `\nPROMEDIO GLOBAL: ${avgTotal}/5.0\n`;
+
+  const originalBtnText = buttonElement.innerHTML;
+  buttonElement.innerHTML = "⏳ Analizando y Redactando...";
+  buttonElement.disabled = true;
+
+  const prompt = `Actúa como Director de Talento Humano. Lee los siguientes datos, notas y calificaciones numéricas (donde 1 es muy malo y 5 sobresaliente) recolectados en la entrevista técnica para el cargo de "Tesorera" de una fundación con enfoque social.\n\nRedacta un resumen ejecutivo de evaluación final (2 a 3 párrafos como máximo) que sintetice:\n1. Las principales fortalezas demostradas.\n2. Las áreas de oportunidad o puntos débiles observados.\n3. Una conclusión profesional sobre su adecuación al cargo.\n\nAsegúrate de que el tono sea respetuoso, objetivo y enfocado al área financiera.\n\nDATOS DE LA ENTREVISTA:\n${interviewData}`;
+
+  const finalSummaryText = await callGroqAPI(prompt);
+  const obsTextArea = document.getElementById('obs-final-text');
+  
+  if (finalSummaryText && !finalSummaryText.startsWith("Error")) {
+    obsTextArea.value = finalSummaryText.trim();
+  } else {
+    obsTextArea.value = "Hubo un error al generar el resumen. Intente nuevamente.";
+  }
+
+  buttonElement.innerHTML = originalBtnText;
+  buttonElement.disabled = false;
+}
+
+// --- APPS SCRIPT INTEGRATION (FETCH) ---
+async function saveToAppScript(btnElement) {
+  const payload = {
+    candidato: document.getElementById('candidateName').value || "No especificado",
+    fecha: document.getElementById('interviewDate').value || "No especificada",
+    entrevistador: document.getElementById('interviewerName').value || "No especificado",
+    modalidad: document.getElementById('interviewMode').value || "No especificada",
+    promedioOp: document.getElementById('scoreOp').innerText,
+    promedioAn: document.getElementById('scoreAn').innerText,
+    promedioEf: document.getElementById('scoreEf').innerText,
+    promedioComp: document.getElementById('scoreComp').innerText,
+    promedioGlobal: document.getElementById('scoreTotal').innerText,
+    sintesisIA: document.getElementById('obs-final-text').value,
+    recomendacion: currentRecommendation
+  };
+
+  const originalText = btnElement.innerHTML;
+  btnElement.innerHTML = "⏳ Guardando...";
+  btnElement.disabled = true;
+
+  try {
+    // Usamos text/plain para evitar que el navegador bloquee la solicitud por seguridad (CORS)
+    const response = await fetch(appsScriptUrl, {
+      method: "POST",
+      headers: {
+        "Content-Type": "text/plain;charset=utf-8", 
+      },
+      body: JSON.stringify(payload)
+    });
+
+    const result = await response.json();
+
+    if (result.status === "success") {
+      alert("¡Datos guardados exitosamente en Google Sheets!");
+      btnElement.innerHTML = "✅ Guardado";
+    } else {
+      alert("Hubo un error en el servidor: " + result.message);
+    }
+  } catch (error) {
+    alert("No se pudo conectar con la base de datos. Verifica tu conexión o URL de Apps Script.");
+    console.error(error);
+  } finally {
+    setTimeout(() => { 
+      btnElement.innerHTML = originalText; 
+      btnElement.disabled = false; 
+    }, 3000);
+  }
+}
+</script>
+</body>
+</html>
